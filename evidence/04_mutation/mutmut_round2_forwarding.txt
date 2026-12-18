@@ -1,0 +1,88 @@
+# bookstore.orders.xǁBookstoreǁplace__mutmut_25: killed
+--- bookstore/orders.py
++++ bookstore/orders.py
+@@ -6,7 +6,7 @@
+         raise ValueError('invalid order')
+     if quantity > self.stock[sku]:
+         raise ValueError('insufficient stock')
+-    total = order_total(quantity * unit_price, premium, coupon, express)
++    total = order_total(quantity * unit_price, premium, None, express)
+     self.stock[sku] -= quantity
+     self.orders[order_id] = {'sku': sku, 'quantity': quantity,
+                              'total': total, 'status': 'PLACED'}
+F.F..                                                                    [100%]
+=================================== FAILURES ===================================
+__________________________ test_place_forwards_coupon __________________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc416645f10>
+
+    @pytest.mark.req("O2", "P2", "P4")
+    def test_place_forwards_coupon(shop):
+        # 5,000 - 250 coupon discount + 1,000 standard shipping.
+>       assert shop.place("coupon", "A", 1, 5000, coupon=True) == 5750
+E       AssertionError: assert 6000 == 5750
+E        +  where 6000 = place('coupon', 'A', 1, 5000, coupon=True)
+E        +    where place = <bookstore.orders.Bookstore object at 0x7fc416645f10>.place
+
+tests/test_orders_flags.py:7: AssertionError
+____________________ test_place_forwards_coupon_and_express ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x7fc4162171a0>
+
+    @pytest.mark.req("O2", "P2", "P3", "P4")
+    def test_place_forwards_coupon_and_express(shop):
+        # 5,000 - 250 coupon discount + 1,500 express shipping.
+>       assert shop.place("both", "A", 1, 5000, coupon=True, express=True) == 6250
+E       AssertionError: assert 6500 == 6250
+E        +  where 6500 = place('both', 'A', 1, 5000, coupon=True, express=True)
+E        +    where place = <bookstore.orders.Bookstore object at 0x7fc4162171a0>.place
+
+tests/test_orders_flags.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders_flags.py::test_place_forwards_coupon - AssertionErro...
+FAILED tests/test_orders_flags.py::test_place_forwards_coupon_and_express - A...
+2 failed, 3 passed in 0.09s
+# bookstore.orders.xǁBookstoreǁplace__mutmut_26: killed
+--- bookstore/orders.py
++++ bookstore/orders.py
+@@ -6,7 +6,7 @@
+         raise ValueError('invalid order')
+     if quantity > self.stock[sku]:
+         raise ValueError('insufficient stock')
+-    total = order_total(quantity * unit_price, premium, coupon, express)
++    total = order_total(quantity * unit_price, premium, coupon, None)
+     self.stock[sku] -= quantity
+     self.orders[order_id] = {'sku': sku, 'quantity': quantity,
+                              'total': total, 'status': 'PLACED'}
+.FF..                                                                    [100%]
+=================================== FAILURES ===================================
+_________________________ test_place_forwards_express __________________________
+
+shop = <bookstore.orders.Bookstore object at 0x794159ad5c70>
+
+    @pytest.mark.req("O2", "P3", "P4")
+    def test_place_forwards_express(shop):
+        # 5,000 + 1,500 express shipping.
+>       assert shop.place("express", "A", 1, 5000, express=True) == 6500
+E       AssertionError: assert 6000 == 6500
+E        +  where 6000 = place('express', 'A', 1, 5000, express=True)
+E        +    where place = <bookstore.orders.Bookstore object at 0x794159ad5c70>.place
+
+tests/test_orders_flags.py:14: AssertionError
+____________________ test_place_forwards_coupon_and_express ____________________
+
+shop = <bookstore.orders.Bookstore object at 0x794159ad5700>
+
+    @pytest.mark.req("O2", "P2", "P3", "P4")
+    def test_place_forwards_coupon_and_express(shop):
+        # 5,000 - 250 coupon discount + 1,500 express shipping.
+>       assert shop.place("both", "A", 1, 5000, coupon=True, express=True) == 6250
+E       AssertionError: assert 5750 == 6250
+E        +  where 5750 = place('both', 'A', 1, 5000, coupon=True, express=True)
+E        +    where place = <bookstore.orders.Bookstore object at 0x794159ad5700>.place
+
+tests/test_orders_flags.py:21: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_orders_flags.py::test_place_forwards_express - AssertionErr...
+FAILED tests/test_orders_flags.py::test_place_forwards_coupon_and_express - A...
+2 failed, 3 passed in 0.08s

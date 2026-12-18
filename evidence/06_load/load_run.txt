@@ -1,0 +1,59 @@
+=== Run 1 ===
+10000 operations in 0.483 s (20,684.3 operations/s)
+cancel KeyError: 1498
+cancel ValueError: 837
+cancel success: 203
+place/duplicate ValueError: 464
+place/excess_stock ValueError: 444
+place/negative_price ValueError: 470
+place/negative_quantity ValueError: 516
+place/out_of_stock ValueError: 1107
+place/unknown_sku ValueError: 484
+place/valid success: 446
+place/zero_price ValueError: 536
+place/zero_quantity ValueError: 493
+ship KeyError: 1416
+ship ValueError: 843
+ship success: 243
+.
+1 passed, 128 deselected in 0.83s
+
+=== Run 2 ===
+10000 operations in 0.483 s (20,722.6 operations/s)
+cancel KeyError: 1498
+cancel ValueError: 837
+cancel success: 203
+place/duplicate ValueError: 464
+place/excess_stock ValueError: 444
+place/negative_price ValueError: 470
+place/negative_quantity ValueError: 516
+place/out_of_stock ValueError: 1107
+place/unknown_sku ValueError: 484
+place/valid success: 446
+place/zero_price ValueError: 536
+place/zero_quantity ValueError: 493
+ship KeyError: 1416
+ship ValueError: 843
+ship success: 243
+.
+1 passed, 128 deselected in 0.81s
+
+=== Run 3 ===
+10000 operations in 0.474 s (21,098.3 operations/s)
+cancel KeyError: 1498
+cancel ValueError: 837
+cancel success: 203
+place/duplicate ValueError: 464
+place/excess_stock ValueError: 444
+place/negative_price ValueError: 470
+place/negative_quantity ValueError: 516
+place/out_of_stock ValueError: 1107
+place/unknown_sku ValueError: 484
+place/valid success: 446
+place/zero_price ValueError: 536
+place/zero_quantity ValueError: 493
+ship KeyError: 1416
+ship ValueError: 843
+ship success: 243
+.
+1 passed, 128 deselected in 0.77s

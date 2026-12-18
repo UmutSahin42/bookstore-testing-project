@@ -1,0 +1,26 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-8.4.2, pluggy-1.7.0
+rootdir: [local checkout]
+plugins: cov-7.1.0
+collected 117 items
+
+tests/test_orders_lifecycle.py .................                         [ 14%]
+tests/test_orders_place.py .......................                       [ 34%]
+tests/test_pricing_discount.py ................................          [ 61%]
+tests/test_pricing_shipping.py ..........................                [ 83%]
+tests/test_pricing_total.py .................                            [ 98%]
+tests/test_starter.py ..                                                 [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+Coverage HTML written to dir evidence/03_coverage/C2_html
+Coverage XML written to file evidence/03_coverage/C2_expanded_corrected.xml
+============================= 117 passed in 0.19s ==============================

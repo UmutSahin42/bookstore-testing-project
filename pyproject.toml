@@ -1,0 +1,8 @@
+[tool.mutmut]
+source_paths = ["bookstore/"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "load: long seeded consistency run over many operations (deselect with -m 'not load')",
+]

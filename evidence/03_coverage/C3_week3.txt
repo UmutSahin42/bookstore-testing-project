@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-8.4.2, pluggy-1.7.0
+rootdir: [local checkout]
+configfile: pyproject.toml
+testpaths: tests
+plugins: hypothesis-6.174.1, platformdirs-4.15.1, cov-7.1.0
+collected 129 items
+
+tests/test_load.py .                                                     [  0%]
+tests/test_orders_flags.py .....                                         [  4%]
+tests/test_orders_lifecycle.py .................                         [ 17%]
+tests/test_orders_place.py .......................                       [ 35%]
+tests/test_pricing_discount.py ................................          [ 60%]
+tests/test_pricing_shipping.py ..........................                [ 80%]
+tests/test_pricing_total.py .................                            [ 93%]
+tests/test_properties.py ......                                          [ 98%]
+tests/test_starter.py ..                                                 [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.16-final-0 _______________
+
+Name                    Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------------
+bookstore/__init__.py       0      0      0      0   100%
+bookstore/orders.py        27      0     10      0   100%
+bookstore/pricing.py       23      0     16      0   100%
+-------------------------------------------------------------------
+TOTAL                      50      0     26      0   100%
+============================= 129 passed in 4.07s ==============================
